@@ -11,13 +11,23 @@ import { lazyWithImages } from './utils/preloadImages';
 import { useMangomintSameTab } from './utils/useMangomintSameTab';
 
 import './style/App.scss';
-import './pages/page.scss'; // shared .page layout, used by every page
+import './pages/page.scss';
 
 // Each page waits (up to 1.5s) for the images at its top, so it shows up with them
 // already there. Keep these lists in sync with the first image(s) on each page,
 // and keep them short: only what's visible without scrolling.
 const LOGO = publicUrl('/logos/white_primary_logo-840.webp')
 const stylistPic = (file: string) => publicUrl(`/images/meet_the_team/${file}`)
+
+const FAQs = lazy(() => import('./pages/FAQs/FAQs'));
+const Careers = lazy(() => import('./pages/Careers/Careers'));
+const NotFound = lazy(() => import('./pages/PageNotFound/NotFound'));
+const BookingConfirmed = lazy(() => import('./pages/BookingConfirmed/BookingConfirmed'));
+
+const Policies = lazyWithImages(() => import('./pages/Policies/Policies'), [publicUrl('/images/policies/policies3.webp')]);
+const Products = lazyWithImages(() => import('./pages/Products/Products'), [publicUrl('/images/product/product1.webp')]);
+const GetInTouch = lazyWithImages(() => import('./pages/GetInTouch/GetInTouch'), [publicUrl('/images/get_in_touch/get_in_touch1.webp')]);
+const Services = lazyWithImages(() => import('./pages/Services/Services'), [publicUrl('/images/services/services1.webp')]);
 
 const HomePage = lazyWithImages(() => import('./pages/HomePage/HomePage'), [
   LOGO,
@@ -31,12 +41,6 @@ const Landing = lazyWithImages(() => import('./pages/Landing/Landing'), async ()
   LOGO,
   (await import('./pages/Landing/landing_video.jpg')).default, // the video's poster
 ]);
-const Policies = lazyWithImages(() => import('./pages/Policies/Policies'), [publicUrl('/images/policies/policies3.webp')]);
-const Products = lazyWithImages(() => import('./pages/Products/Products'), [publicUrl('/images/product/product1.webp')]);
-const FAQs = lazy(() => import('./pages/FAQs/FAQs'));
-const Careers = lazy(() => import('./pages/Careers/Careers'));
-const GetInTouch = lazyWithImages(() => import('./pages/GetInTouch/GetInTouch'), [publicUrl('/images/get_in_touch/get_in_touch1.webp')]);
-const Services = lazyWithImages(() => import('./pages/Services/Services'), [publicUrl('/images/services/services1.webp')]);
 // First row of stylist cards
 const MeetTheTeam = lazyWithImages(() => import('./pages/MeetTheTeam/MeetTheTeam'), async () => {
   const { stylist_info } = await import('./pages/MeetTheTeam/stylists_info')
@@ -49,7 +53,6 @@ const SingleStylist = lazyWithImages(() => import('./pages/MeetTheTeam/StylistPa
   const stylist = stylist_info.find(s => s.stylist_id === id)
   return stylist ? [stylistPic(stylist.stylist_info_body.body_stylist_pic)] : []
 });
-const NotFound = lazy(() => import('./pages/NotFound'));
 
 function App() {
   // Each new page fades in softly. Not the first page shown: on the live site that one
@@ -72,20 +75,21 @@ function App() {
       <main id="main-content">
         <Suspense fallback={<PageLoader />}>
           {/* key: a new wrapper per page, so the fade replays on every page change */}
-          <div key={pathname} className={hasNavigated.current ? 'page-fade-in' : undefined}>
-          <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/home-page" element={<HomePage />} />
-            <Route path="/policies" element={<Policies />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/faqs" element={<FAQs />} />
-            <Route path="/careers" element={<Careers />} />
-            <Route path="/contact-us" element={<GetInTouch />} />
-            <Route path="/meet-the-team" element={<MeetTheTeam />} />
-            <Route path="/meet-the-team/:stylistId" element={<SingleStylist />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="*"element={<NotFound />} />
-          </Routes>
+          <div key={pathname} className={hasNavigated.current ? 'page-fade-in' : undefined} id='pageContainer'>
+            <Routes>
+              <Route path="/" element={<Landing />} />
+              <Route path="/home-page" element={<HomePage />} />
+              <Route path="/policies" element={<Policies />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/faqs" element={<FAQs />} />
+              <Route path="/careers" element={<Careers />} />
+              <Route path="/contact-us" element={<GetInTouch />} />
+              <Route path="/meet-the-team" element={<MeetTheTeam />} />
+              <Route path="/meet-the-team/:stylistId" element={<SingleStylist />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/booking-confirmed" element={<BookingConfirmed />} />
+              <Route path="*"element={<NotFound />} />
+            </Routes>
           </div>
         </Suspense>
       </main>

@@ -3,7 +3,7 @@ import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 
 import SEOHead from "../../components/SEOHead/SEOHead"
-import NotFound from "../NotFound"
+import NotFound from "../PageNotFound/NotFound"
 
 import { publicUrl } from "../../utils/publicUrl"
 import { stylist_info } from "./stylists_info"
