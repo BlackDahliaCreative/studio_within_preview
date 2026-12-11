@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import FAQs from './FAQs';
+import { faqGroups } from './faqData';
 
 const renderFaqs = () =>
   render(
@@ -16,7 +17,9 @@ const question = (name: RegExp) => screen.getByRole('button', { name });
 
 test('all questions start closed', () => {
   renderFaqs();
-  expect(screen.getAllByRole('button', { expanded: false })).toHaveLength(16);
+  // One button per question in faqData, so adding a question doesn't break this test
+  const questionCount = faqGroups.flatMap((g) => g.items).length;
+  expect(screen.getAllByRole('button', { expanded: false })).toHaveLength(questionCount);
   expect(screen.queryAllByRole('button', { expanded: true })).toHaveLength(0);
 });
 

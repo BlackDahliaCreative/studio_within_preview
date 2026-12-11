@@ -111,7 +111,10 @@ const main = async () => {
         console.warn('WARNING: skipping sitemap.xml until siteUrl is filled in.')
     } else {
         const today = new Date().toISOString().slice(0, 10)
-        const urls = pages.map((p) => [
+        // Pages with "sitemap": false (noindex pages like /booking-confirmed) are
+        // pre-rendered but left out of the sitemap.
+        const sitemapPages = pages.filter((p) => p.sitemap !== false)
+        const urls = sitemapPages.map((p) => [
             '  <url>',
             `    <loc>${escapeText(canonicalUrl(p.path))}</loc>`,
             `    <lastmod>${today}</lastmod>`,
@@ -128,7 +131,7 @@ const main = async () => {
             path.join(BUILD_DIR, 'robots.txt'),
             `User-agent: *\nAllow: /\n\nSitemap: ${site.siteUrl}/sitemap.xml\n`
         )
-        console.log(`  ✓ sitemap.xml (${pages.length} pages) and robots.txt`)
+        console.log(`  ✓ sitemap.xml (${sitemapPages.length} pages) and robots.txt`)
     }
 
     // The Node copy of the app is only needed for this step.

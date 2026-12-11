@@ -14,11 +14,11 @@ const renderAt = (path: string) =>
     </HelmetProvider>
   );
 
-test('renders the main navigation, with the logo as the home link', () => {
+test('renders the main navigation, with the logo and a Home link both going home', () => {
   renderAt('/services/');
   const nav = screen.getByRole('navigation', { name: /main navigation/i });
   expect(within(nav).getByRole('link', { name: /studio within salon, home/i })).toHaveAttribute('href', '/home-page/');
-  expect(within(nav).queryByRole('link', { name: /^home$/i })).toBeNull();
+  expect(within(nav).getByRole('link', { name: /^home$/i })).toHaveAttribute('href', '/home-page/');
 });
 
 // Every page in site.config.json must have a route in App.tsx (also with the trailing

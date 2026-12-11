@@ -62,6 +62,11 @@
       "priority": "0.5"
     },
     {
+      "path": "/booking-confirmed",
+      "title": "Booking Confirmed",
+      "sitemap": false
+    },
+    {
       "path": "/careers",
       "title": "Curl Stylist Careers in Chicago",
       "description": "Join Studio Within, a curl-focused salon in Chicago investing in advanced curl education and certification for stylists who love working with curly hair.",
