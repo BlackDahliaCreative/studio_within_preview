@@ -37,8 +37,7 @@
 
     <!-- Performance: preconnect to any third-party origins used site-wide -->
     <!-- Add / remove entries to match your actual external resources       -->
-    <!-- Uncomment together with Google Tag Manager below:                  -->
-    <!-- <link rel="preconnect" href="https://www.googletagmanager.com" />  -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
     <!-- <link rel="preconnect" href="https://fonts.googleapis.com" />       -->
     <!-- <link rel="preconnect" href="https://use.typekit.net" crossorigin /> -->
 
@@ -54,12 +53,17 @@
     <script>window.Mangomint = window.Mangomint || {}; window.Mangomint.CompanyId = 959799;</script>
     <script src="https://booking.mangomint.com/app.js" async></script>
 
-    <!-- Google Tag Manager — replace GTM_ID or remove this block if not used -->
-    <!-- <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM_ID');</script> -->
+    <!-- Google Tag Manager (container in the "Studio Within Salon" GTM account).
+         Only loads on the live domain, so the GitHub preview site and localhost don't
+         send test visits to Analytics / Ads. -->
+    <script>
+      if (location.hostname === 'www.studiowithinchicago.com')
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-KWRHVFZQ');
+    </script>
     <!-- End Google Tag Manager -->
 
     <!-- Organization JSON-LD — validate at: https://search.google.com/test/rich-results       -->
@@ -140,9 +144,9 @@
 
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) — keep in sync with GTM_ID above -->
-    <!-- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM_ID"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
+    <!-- Google Tag Manager (noscript) — keep in sync with the GTM ID above -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KWRHVFZQ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
     <!-- Skip-to-content link: only visible on keyboard focus, lets users skip the navbar -->
