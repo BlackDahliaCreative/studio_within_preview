@@ -2,48 +2,48 @@
   "siteName": "Studio Within Salon",
   "siteUrl": "https://www.studiowithinchicago.com",
   "tagline": "The Curl Spot",
-  "defaultDescription": "Studio Within is Chicago's curly hair salon. Certified curl specialists for custom curly haircuts, curly hair color, styling and curl care near Lincoln Square.",
+  "defaultDescription": "Studio Within is a curly hair salon in Chicago. Stylists trained in Rezo, DevaCurl and Curl by Curl for curly haircuts, color and care near Lincoln Square.",
   "defaultImage": "/images/share/studio-within-share.jpg",
   "pages": [
     {
       "path": "/",
       "title": "Curly Hair Salon in Chicago",
-      "description": "Studio Within is Chicago's curly hair salon. Certified curl specialists for custom curly haircuts, curly hair color, styling and curl care near Lincoln Square.",
+      "description": "Studio Within is a curly hair salon in Chicago. Stylists trained in Rezo, DevaCurl and Curl by Curl for curly haircuts, color and care near Lincoln Square.",
       "changefreq": "monthly",
       "priority": "1.0"
     },
     {
       "path": "/home-page",
-      "title": "Chicago Curl Specialists",
-      "description": "For 20+ years Studio Within has cared for curly and textured hair in Chicago. Visit our curl specialists on Western Ave near Bryn Mawr, north of Lincoln Square.",
+      "title": "Curly Haircuts & Color in Chicago",
+      "description": "Curly, wavy and coily hair experts in Chicago for 20+ years. Custom curl cuts, curly color and styling on Western Ave near Bryn Mawr and Lincoln Square.",
       "changefreq": "monthly",
       "priority": "0.9"
     },
     {
       "path": "/services",
-      "title": "Curly Haircuts, Color & Styling",
-      "description": "Curly hair services in Chicago: customized curl cuts, curly hair color, curl styling and care, plus curl product recommendations from certified curl stylists.",
+      "title": "Curly Haircuts, Color & Balayage",
+      "description": "Custom curly haircuts, tight curl cuts, curly hair color, balayage and styling in Chicago, by stylists trained in Rezo, DevaCurl and Curl by Curl.",
       "changefreq": "monthly",
       "priority": "0.9"
     },
     {
       "path": "/meet-the-team",
-      "title": "Meet Our Curl Specialists",
-      "description": "Meet the Studio Within team: Chicago curl stylists trained in curly cutting techniques, led by owner Kristy with more than 20 years in the salon industry.",
+      "title": "Rezo & DevaCurl Trained Stylists",
+      "description": "Meet the curl specialists at Studio Within in Chicago, led by owner Kristy (20+ years) and trained in Rezo, DevaCurl and Curl by Curl.",
       "changefreq": "monthly",
       "priority": "0.8"
     },
     {
       "path": "/contact-us",
-      "title": "Book a Curly Hair Appointment",
-      "description": "Book with a curly hair specialist in Chicago. Studio Within is on Western Ave near Bryn Mawr in Arcadia Terrace, just north of Lincoln Square.",
+      "title": "Book a Curly Haircut in Chicago",
+      "description": "Book a curly haircut or color with a Chicago curl specialist. Studio Within is at 5720 N Western Ave near Bryn Mawr, just north of Lincoln Square.",
       "changefreq": "monthly",
       "priority": "0.8"
     },
     {
       "path": "/faqs",
-      "title": "Curly Hair FAQs",
-      "description": "Answers to common questions about curly haircuts, curl color, booking and caring for your curls at Studio Within, Chicago's curly hair salon.",
+      "title": "Curly Haircut & Curl Care FAQs",
+      "description": "Answers about curly haircuts, curl color, your first visit, booking and caring for your curls at home, from Studio Within, Chicago's curly hair salon.",
       "changefreq": "monthly",
       "priority": "0.7"
     },
@@ -68,8 +68,8 @@
     },
     {
       "path": "/careers",
-      "title": "Curl Stylist Careers in Chicago",
-      "description": "Join Studio Within, a curl-focused salon in Chicago investing in advanced curl education and certification for stylists who love working with curly hair.",
+      "title": "Curl Stylist Jobs in Chicago",
+      "description": "Curl stylist jobs in Chicago. Join Studio Within, a curl-focused salon that invests in advanced curl education and certification for its stylists.",
       "changefreq": "monthly",
       "priority": "0.6"
     }

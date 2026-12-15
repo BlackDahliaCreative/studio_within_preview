@@ -8,8 +8,8 @@ test('pre-rendered page contains its content and SEO tags', async () => {
 
   expect(html).toContain('id="homePage"')               // real page content, not the loading spinner
   expect(html).not.toMatch(/page not found/i)
-  const homeTitle = site.pages.find((p) => p.path === '/home-page')!.title
-  expect(head).toContain(`<title data-rh="true">${site.siteName} | ${homeTitle}</title>`)
+  const homeTitle = site.pages.find((p) => p.path === '/home-page')!.title.replace(/&/g, "&amp;") // the HTML escapes "&"
+  expect(head).toContain(`<title data-rh="true">${homeTitle} | ${site.siteName}</title>`)
   expect(head).toContain(`href="${site.siteUrl}/home-page/"`) // canonical
   expect(head).toContain('property="og:title"')
 })
